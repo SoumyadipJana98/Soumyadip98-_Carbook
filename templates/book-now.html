@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Car Rental Booking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background: #f3f5f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Form container */
+.form-wrapper {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* Heading */
+.form-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-title h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.form-title p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Inputs */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+/* Two-column layout */
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.col {
+    flex: 1;
+}
+
+/* Submit button */
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background: #3b82f6;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+/* Mobile */
+@media(max-width: 600px) {
+    .row {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-wrapper">
+
+    <div class="form-title">
+        <h2>Car Rental Booking Form</h2>
+        <p>Please fill out the form below to book your car</p>
+    </div>
+
+    <form action="booking-success.html">
+
+        <label>Selected Car</label>
+        <input type="text" id="car" readonly>
+
+        <label>Price Per Day</label>
+        <input type="text" id="price" readonly>
+
+        <div class="row">
+            <div class="col">
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe" required>
+            </div>
+            <div class="col">
+                <label>Email Address</label>
+                <input type="email" placeholder="example@email.com" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+91 9876543210" required>
+            </div>
+            <div class="col">
+                <label>Pickup Location</label>
+                <input type="text" placeholder="City / Airport" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Pickup Date</label>
+                <input type="date" required>
+            </div>
+            <div class="col">
+                <label>Return Date</label>
+                <input type="date" required>
+            </div>
+        </div>
+
+        <label>Additional Requests</label>
+        <textarea rows="4" placeholder="Any special instructions..."></textarea>
+
+        <button type="submit">Submit Booking</button>
+    </form>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+document.getElementById("car").value = params.get("car");
+document.getElementById("price").value = "$" + params.get("price") + " / day";
+</script>
+
+</body>
+</html>

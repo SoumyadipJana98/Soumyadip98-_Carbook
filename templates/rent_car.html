@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book a Car</title>
+    <link rel="stylesheet" href="/static/css/css/rent_car.css">
+</head>
+<body>
+
+<div class="booking-bg">
+    <div class="booking-box">
+        <h1>BOOK A CAR</h1>
+
+        <form method="POST"action="{% url 'rent_car' %}">
+            {% csrf_token %}
+
+            <div class="row">
+                <input type="text" name="name" placeholder="Enter your name" required>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <input type="text" name="phone" placeholder="Enter your phone number" required>
+
+            <input type="text" name="pickup" placeholder="Enter ZIP/Location" required>
+
+            <input type="text" name="destination" placeholder="Enter ZIP/Location" required>
+
+            <div class="row">
+                <input type="date" name="pickup_date" required>
+
+                <div class ="time">
+                    <input type="number" name="hour" min="1" max="12" placeholder="HH" required>
+
+            <button type="submit">BOOK NOW</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
